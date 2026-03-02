@@ -1,0 +1,77 @@
+2026年2月28日，23点
+我在koz.moe网站上下载了它，但它的顺序是乱的（貌似是故意的，中间还插入了广告），误打误撞正好看到针对EPUB文件乱序问题的github 
+https://github.com/chenaive/fuck-xxxmoe/releases
+原来前人已经替我找过了。不过他写的代码我看不懂。希望有时间来好好研究........
+
+fuck-xxxmoe就是GitHub上前人做的代码
+Untitled-1是我用ai做的查看器，但只能看图片，顺序还是乱的
+https://www.neat-reader.cn/webapp#/这个网站可以按顺序打开
+
+---------------------------------------------------------------------------------------------------------
+2026年3月1日11点57分
+我打算先从第一个版本下手
+
+EPUB文件本质上就是一个ZIP压缩包，只是把后缀改成了.epub。你可以手动把.epub改成.zip，然后就能用解压软件打开。
+（事实上我也那么做了解压后有很多个类似HTML结构的文件）
+
+其中opf文件貌似是这些图片的顺序，xml里的vol.nav貌似是第几页的信息
+
+
+---------------------------------------------------------------------------------------------------------
+
+2026年3月1日，15点
+看懂了（应该吧）
+
+
+---------------------------------------------------------------------------------------------------------
+
+2026年3月1日，23点
+算了，想做就给它做完。省得我现在因为这一点小事烦得睡不着觉！！！
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+2026年3月2日，0点
+用AI搓了一个读漫画的程序，
+唉好累，但也算是做出了点东西。
+AI做的，我自然也看不懂。希望我以后水平高了再慢慢解析吧
+
+
+
+
+假设有一个EPUB文件漫画第1卷.epub：
+
+打开EPUB → 得到ZIP对象z
+
+遍历文件 → 找到html/chapter1.html和image/page001.jpg
+
+读取HTML → 读取html/chapter1.html的内容
+
+解析HTML → 找到<div class="fs">里的<img src="../image/page001.jpg" />
+
+提取图片 → 从EPUB中提取image/page001.jpg到硬盘
+
+重命名 → 改成0001.jpg
+
+
+
+标签	含义
+<meta property="rendition:layout">pre-paginated</meta>	布局类型：预分页（适合漫画 / 图文固定排版的书籍，区别于流式排版的普通小说）。
+<meta property="rendition:spread">landscape</meta>	双页展示：横向（适合漫画跨页阅读）。
+<meta name="book-type" content="comic" />	书籍类型：漫画（comic）。
+<meta name="fixed-layout" content="true" />	固定布局（核心！漫画的图片尺寸、位置不随设备屏幕缩放改变）。
+<meta name="orientation-lock" content="portrait" />	锁定屏幕方向：竖屏（portrait）。
+<meta name="primary-writing-mode" content="horizontal-rl" />	主要阅读方向：水平从右到左（符合繁体中文 / 日文漫画的阅读习惯）。
+<meta name="original-resolution" content="960x1280" />	原始分辨率：960x1280（漫画图片的基准尺寸）。
+<dc:identifier id="KSBN" opf:scheme="KSBN">2005124010018</dc:identifier>	图书唯一编号：KSBN（类似 ISBN），编号为 2005124010018。
+<dc:title>謎樣女友X - 卷01</dc:title>	书名：謎樣女友 X - 卷 01。
+<dc:language>zh-TW</dc:language>	语言：繁体中文（zh-TW）。
+<dc:creator>植芝理一</dc:creator>	作者：植芝理一。
+<dc:publisher>Kmoe</dc:publisher>	出版社：Kmoe。
+<dc:series>謎樣女友X</dc:series>	系列名：謎樣女友 X。
+<dc:number>卷01</dc:number>	卷数：第 01 卷。
+<meta name="cover" content="cover_img" />	封面资源 ID：cover_img（对应 manifest 里的封面文件）。
+
+
+
